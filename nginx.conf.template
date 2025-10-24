@@ -1,0 +1,7 @@
+server {
+    listen 80;
+    server_name ${SERVER_NAME};
+
+    # Redirect all traffic to www
+    return 301 http://www.${SERVER_NAME}${REQUEST_URI};
+}

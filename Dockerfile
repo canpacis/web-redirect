@@ -1,8 +1,9 @@
-# Use the official Nginx image
 FROM nginx:alpine
 
-# Copy our custom Nginx configuration
-COPY default.conf /etc/nginx/conf.d/default.conf
+RUN apk add --no-cache gettext
 
-# Expose port 80
+COPY nginx.conf.template /etc/nginx/templates/nginx.conf.template
+
 EXPOSE 80
+
+CMD [ "/bin/sh", "-c", "envsubst < /etc/nginx/templates/nginx.conf.template > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'" ]
