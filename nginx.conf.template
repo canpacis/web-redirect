@@ -1,7 +1,7 @@
 server {
     listen 80;
-    server_name ${SERVER_NAME};
+    server_name ${SUBSTACK_NAME}.com;
 
-    # Redirect all traffic to www
-    return 301 http://www.${SERVER_NAME}${REQUEST_URI};
+    # Redirect all traffic to substack
+    return 302 https://${SUBSTACK_NAME}.substack.com${REQUEST_URI};
 }
